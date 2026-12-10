@@ -1,7 +1,6 @@
 #include "main_window.hpp"
 
 #include <serenethree/main_view_model.hpp>
-
 #include <titania/application.hpp>
 
 #include <QApplication>
@@ -28,11 +27,15 @@ int main(int argc, char* argv[])
     arguments.addOption(smokeTest);
     arguments.process(app);
 
-    serenethree::MainViewModel viewModel;
+    const bool smoke = arguments.isSet(smokeTest);
+    serenethree::MainViewModel viewModel(!smoke);
     serenethree::ui::MainWindow window(viewModel);
     window.show();
-    if (arguments.isSet(smokeTest)) {
+
+    if (smoke) {
         QTimer::singleShot(0, &app, [&] { app.exit(window.smokeTest() ? 0 : 1); });
+    } else {
+        QTimer::singleShot(0, &window, [&] { viewModel.load(window.preferredBoardWidth()); });
     }
     return app.exec();
 }

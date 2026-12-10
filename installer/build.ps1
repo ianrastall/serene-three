@@ -9,7 +9,7 @@ $build = Join-Path $root "build\$Preset"
 
 & (Join-Path (Get-TitaniaUiRoot $build) 'tools\Build-TitaniaInstaller.ps1') @App `
     -BuildDir $build `
-    -Files @('SereneThree.exe', 'serene-three-cli.exe') `
+    -Files @('SereneThree.exe', 'serene-three-cli.exe', 'serenethree_c.dll') `
     -SetupIcon (Join-Path $root 'app\resources\app.ico') `
     -OutputDir (Join-Path $root 'build\installer') `
     -Notices @((Join-Path $root 'LICENSE'), (Join-Path $root 'THIRD_PARTY.md'))
