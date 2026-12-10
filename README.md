@@ -8,6 +8,8 @@ twists such as sideways gravity and double-value goal tiles.
 
 **[Download the Windows x64 installer](https://github.com/ianrastall/serene-three/releases/latest/download/SereneThreeSetup.exe)**
 
+![Serene Three in play, showing the match-three board, score, color goal, and challenge](docs/serene-three-in-play.png)
+
 ## Play
 
 - **Swap** by dragging a tile or selecting two adjacent tiles. With the board focused, use the arrow keys and Space.
